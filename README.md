@@ -69,7 +69,7 @@ All 6 models were also run at temperatures 0, 0.3, 0.7, 1.0 and 1.3 on 20 test a
 ├── notebooks/
 │   ├── allam_summarization_benchmark.ipynb   # full pipeline: data, baseline, QLoRA, quantization, evaluation
 │   └── allam_temperature_sweep.ipynb         # temperature add-on
-├── results/                                  # results tables and charts
+├── results/                                  # training loss and ROUGE-L charts
 ├── requirements.txt
 ├── LICENSE
 └── README.md
