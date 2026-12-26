@@ -56,7 +56,25 @@ This project fine-tunes **ALLaM-7B-Instruct** with **QLoRA** on Arabic news summ
 
 ## Temperature sweep (add-on)
 
-All 6 models were also run at temperatures 0, 0.3, 0.7, 1.0 and 1.3 on 20 test articles. Higher temperatures lowered ROUGE, and at 1.3 the summaries started to break down. Greedy decoding (temperature 0) was the right choice for the benchmark.
+All 6 models were also run at temperatures 0, 0.3, 0.7, 1.0 and 1.3 on the first 20 test articles. The fine-tuned model was retrained for this notebook with the same data, seed and settings, so its scores at temperature 0 differ slightly from the main benchmark.
+
+| Model | T = 0 | T = 0.3 | T = 0.7 | T = 1.0 | T = 1.3 |
+|---|---|---|---|---|---|
+| Base BF16 | 0.177 | 0.173 | 0.116 | 0.112 | 0.028 |
+| Base Q8_0 | 0.165 | 0.164 | 0.175 | 0.116 | 0.066 |
+| Base Q4_K_M | 0.170 | 0.185 | 0.156 | 0.133 | 0.068 |
+| Fine-tuned BF16 | 0.223 | 0.236 | 0.232 | 0.158 | 0.044 |
+| Fine-tuned Q8_0 | 0.264 | 0.250 | 0.229 | 0.156 | 0.048 |
+| Fine-tuned Q4_K_M | 0.263 | 0.250 | 0.211 | 0.169 | 0.046 |
+
+*ROUGE-L on 20 test articles.*
+
+- **Up to 0.3**, scores stay about the same as greedy decoding.
+- **From 0.7 to 1.0**, ROUGE-L drops for most models and the summaries get longer.
+- **At 1.3**, every model collapses (ROUGE-L 0.07 or lower): the summaries lose coherence and some mix in English words.
+- The fine-tuned models stay ahead of the base models at every temperature below 1.3.
+
+This supports using greedy decoding (temperature 0) for the main benchmark: it scores as well as low temperatures and gives the same output every run.
 
 ## Limitations
 
