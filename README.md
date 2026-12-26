@@ -15,6 +15,8 @@ This project fine-tunes **ALLaM-7B-Instruct** with **QLoRA** on Arabic news summ
 | Fine-tuned Q8_0 | 0.344 | 0.161 | 0.297 | 19.6 | 7.4 GB |
 | **Fine-tuned Q4_K_M** | **0.342** | **0.164** | **0.299** | **18.9** | **4.3 GB** |
 
+![ROUGE-L before and after fine-tuning](results/rougeL_before_after.png)
+
 - **Fine-tuning helps a lot:** ROUGE-L rose by about 0.12 in every precision, and summaries shrank from about 38 words to about 20, matching the 22-word reference summaries. The model learned the BBC summary style.
 - **Quantization did not hurt:** after fine-tuning, Q4_K_M is 3.3× smaller than BF16 with the same quality. Its small lead over BF16 is within noise for 200 articles.
 
@@ -69,7 +71,7 @@ All 6 models were also run at temperatures 0, 0.3, 0.7, 1.0 and 1.3 on 20 test a
 ├── notebooks/
 │   ├── allam_summarization_benchmark.ipynb   # full pipeline: data, baseline, QLoRA, quantization, evaluation
 │   └── allam_temperature_sweep.ipynb         # temperature add-on
-├── results/                                  # training loss and ROUGE-L charts
+├── results/                                  # ROUGE-L chart
 ├── requirements.txt
 ├── LICENSE
 └── README.md
