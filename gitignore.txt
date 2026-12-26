@@ -1,0 +1,17 @@
+# Model files are too large for GitHub
+*.gguf
+*.safetensors
+*.bin
+*.pt
+checkpoints/
+outputs/
+merged_model/
+adapter/
+
+# Python and notebooks
+__pycache__/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+*.token
